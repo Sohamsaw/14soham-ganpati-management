@@ -1,0 +1,689 @@
+:root {
+  color: #102235;
+  background: #edf8ff;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(circle at 16% 8%, rgba(100, 181, 246, 0.35), transparent 28%),
+    radial-gradient(circle at 86% 18%, rgba(0, 150, 199, 0.18), transparent 30%),
+    linear-gradient(180deg, #f7fcff 0%, #eaf7ff 45%, #dff1fb 100%);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.appShell {
+  width: min(1440px, 100%);
+  margin: 0 auto;
+  padding: 24px;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.appShellLoading {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.splashScreen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(255, 255, 255, 0.95), transparent 26%),
+    linear-gradient(135deg, #e8f6ff 0%, #d7eefc 48%, #f5fbff 100%);
+}
+
+.pinBoard {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(76px, 132px));
+  justify-content: center;
+  align-content: center;
+  gap: 14px;
+  opacity: 0.45;
+  transform: rotate(-4deg) scale(1.04);
+}
+
+.pinTile {
+  display: block;
+  border: 1px solid rgba(96, 160, 196, 0.25);
+  border-radius: 8px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(179, 222, 247, 0.78));
+  box-shadow: 0 16px 38px rgba(34, 93, 128, 0.15);
+}
+
+.pinTile.short {
+  height: 96px;
+}
+
+.pinTile.mid {
+  height: 138px;
+}
+
+.pinTile.tall {
+  height: 178px;
+}
+
+.splashBrand {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: min(420px, calc(100vw - 42px));
+  border: 1px solid rgba(102, 170, 207, 0.38);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 24px 80px rgba(31, 95, 136, 0.18);
+  padding: 34px 28px;
+}
+
+.splashBrand span {
+  color: #0b4267;
+  font-size: clamp(2rem, 6vw, 4.8rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  line-height: 0.95;
+}
+
+.topBar {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+}
+
+.eyebrow {
+  margin: 0 0 5px;
+  color: #0e6e9f;
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  letter-spacing: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 4vw, 4.4rem);
+  line-height: 0.95;
+}
+
+.brandMark {
+  margin: 9px 0 0;
+  color: #2e789f;
+  font-size: 0.92rem;
+  font-weight: 850;
+  letter-spacing: 0;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+.summaryStrip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(110px, 1fr));
+  gap: 10px;
+  min-width: min(520px, 100%);
+}
+
+.summaryStrip div {
+  border: 1px solid rgba(119, 184, 220, 0.42);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.82);
+  padding: 12px;
+  box-shadow: 0 12px 30px rgba(31, 95, 136, 0.08);
+}
+
+.summaryStrip .revealButton {
+  align-self: end;
+}
+
+.noticeBar {
+  border: 1px solid #9dcbe7;
+  border-radius: 8px;
+  background: #eef9ff;
+  color: #14577c;
+  font-weight: 750;
+  margin: 0 0 18px;
+  padding: 11px 14px;
+}
+
+.summaryStrip span,
+.recordInfo span,
+.emptyState span,
+.detailDock span {
+  color: #6c665d;
+  font-size: 0.86rem;
+}
+
+.summaryStrip strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 1.1rem;
+}
+
+.summaryStrip .privateSummary {
+  opacity: 0.58;
+}
+
+.summaryStrip .privateSummary span,
+.summaryStrip .privateSummary strong {
+  color: #6f8490;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(360px, 0.85fr) minmax(460px, 1.15fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.editorPanel,
+.recordsPanel {
+  border: 1px solid rgba(116, 181, 218, 0.45);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 18px 50px rgba(32, 102, 148, 0.13);
+}
+
+.editorPanel {
+  padding: 20px;
+}
+
+.recordsPanel {
+  padding: 18px;
+}
+
+.panelHeader,
+.paymentHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.headerActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.photoField {
+  display: grid;
+  grid-template-columns: 116px 1fr;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.photoPreview,
+.thumb {
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1px dashed #c9bda7;
+  background: #eaf6fd;
+  color: #437c9d;
+}
+
+.photoPreview {
+  width: 116px;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  font-weight: 800;
+}
+
+.photoPreview img,
+.thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+label {
+  display: grid;
+  gap: 7px;
+  color: #514b43;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid #b9d7e9;
+  border-radius: 8px;
+  background: #fbfdff;
+  color: #102235;
+  padding: 11px 12px;
+  outline: none;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #1c7968;
+  box-shadow: 0 0 0 3px rgba(40, 143, 196, 0.18);
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.fullField {
+  margin-top: 14px;
+}
+
+.paymentBlock {
+  margin-top: 18px;
+  border-top: 1px solid #d3e7f3;
+  padding-top: 18px;
+}
+
+.optionSection {
+  margin-top: 18px;
+  border-top: 1px solid #d3e7f3;
+  padding-top: 18px;
+}
+
+.paymentHeader {
+  margin-bottom: 14px;
+}
+
+.paymentHeader span {
+  border-radius: 999px;
+  background: #eaf6fd;
+  color: #155e85;
+  padding: 7px 11px;
+  font-size: 0.86rem;
+  font-weight: 800;
+}
+
+.checkGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.checkOption {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 8px 10px;
+  border: 1px solid #b9d7e9;
+  border-radius: 8px;
+  background: #fbfdff;
+  padding: 11px;
+}
+
+.checkOption input,
+.segmentedField input {
+  width: auto;
+}
+
+.checkOption strong {
+  grid-column: 2;
+  color: #0e6e9f;
+  font-size: 0.82rem;
+}
+
+.segmentedField {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.segmentedField label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid #b9d7e9;
+  border-radius: 8px;
+  background: #fbfdff;
+  padding: 12px;
+}
+
+.amountPreview {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.amountPreview span,
+.amountPreview strong {
+  border-radius: 999px;
+  background: #eaf6fd;
+  color: #155e85;
+  padding: 6px 9px;
+  font-size: 0.82rem;
+}
+
+.primaryButton,
+.secondaryButton,
+.ghostButton,
+.actions button,
+.revealButton,
+.smallRevealButton,
+.dangerTextButton,
+.dangerButton {
+  border: 0;
+  border-radius: 8px;
+  font-weight: 850;
+}
+
+.primaryButton {
+  width: 100%;
+  background: linear-gradient(135deg, #0f7fb1, #075d91);
+  color: white;
+  padding: 13px 16px;
+}
+
+.secondaryButton {
+  background: #174c78;
+  color: white;
+  padding: 13px 16px;
+}
+
+.formActions {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.ghostButton,
+.actions button {
+  background: #e9f5fc;
+  color: #123b5d;
+  padding: 9px 12px;
+}
+
+.revealButton,
+.smallRevealButton {
+  background: rgba(16, 46, 74, 0.14);
+  color: #31566d;
+  padding: 5px 8px;
+}
+
+.smallRevealButton {
+  justify-self: end;
+  font-size: 0.68rem;
+}
+
+.privateToggle {
+  min-height: 0;
+  width: 28px;
+  height: 22px;
+  justify-self: end;
+  font-size: 0.62rem;
+  line-height: 1;
+  opacity: 0.62;
+  letter-spacing: 0;
+}
+
+.summaryStrip .privateToggle {
+  grid-column: auto;
+  align-self: center;
+  min-height: 26px;
+}
+
+.privateAmount {
+  color: #6f8490 !important;
+  font-size: 0.68rem !important;
+  font-weight: 600;
+  opacity: 0.72;
+}
+
+.dangerTextButton {
+  background: #fdecef;
+  color: #9f2438;
+  padding: 9px 12px;
+}
+
+.dangerButton {
+  background: #b72f47;
+  color: white;
+  padding: 10px 14px;
+}
+
+.searchInput {
+  max-width: 280px;
+}
+
+.recordList {
+  display: grid;
+  gap: 10px;
+}
+
+.recordCard {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: center;
+  border: 1px solid #d2e7f4;
+  border-radius: 8px;
+  background: #fbfdff;
+  padding: 10px;
+}
+
+.recordCard:hover {
+  border-color: #80bfdf;
+  box-shadow: 0 10px 24px rgba(31, 95, 136, 0.1);
+}
+
+.thumb {
+  width: 74px;
+  aspect-ratio: 1;
+  border-radius: 7px;
+  font-weight: 900;
+}
+
+.recordInfo {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.recordInfo strong,
+.recordInfo span {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.metaLine {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.metaLine span {
+  border-radius: 999px;
+  background: #eaf6fd;
+  padding: 5px 8px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.actions .dangerButton {
+  background: #fde9e5;
+  color: #a72b1f;
+}
+
+.emptyState {
+  display: grid;
+  place-items: center;
+  gap: 6px;
+  min-height: 240px;
+  border: 1px dashed #d8cfbf;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.detailDock {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  display: grid;
+  gap: 4px;
+  width: min(360px, calc(100vw - 44px));
+  border: 1px solid #a7d1e8;
+  border-radius: 8px;
+  background: #fbfdff;
+  box-shadow: 0 20px 44px rgba(27, 90, 130, 0.18);
+  padding: 14px 46px 14px 14px;
+}
+
+.detailDock button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: #e7f4fc;
+}
+
+.detailDock .dockReveal {
+  position: static;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  background: rgba(16, 46, 74, 0.14);
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(16, 34, 53, 0.42);
+  padding: 18px;
+  z-index: 20;
+}
+
+.confirmDialog {
+  width: min(440px, 100%);
+  border: 1px solid #a8d0e6;
+  border-radius: 8px;
+  background: #fbfdff;
+  box-shadow: 0 24px 70px rgba(22, 80, 118, 0.28);
+  padding: 22px;
+}
+
+.confirmDialog p:not(.eyebrow) {
+  color: #5c554c;
+  line-height: 1.5;
+}
+
+.confirmActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+@media (max-width: 980px) {
+  .topBar,
+  .workspace {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .summaryStrip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .appShell {
+    padding: 14px;
+  }
+
+  .summaryStrip,
+  .formGrid,
+  .formActions,
+  .checkGrid,
+  .segmentedField,
+  .photoField,
+  .recordCard {
+    grid-template-columns: 1fr;
+  }
+
+  .summaryStrip .revealButton {
+    grid-column: auto;
+  }
+
+  .panelHeader,
+  .paymentHeader {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .searchInput {
+    max-width: none;
+  }
+
+  .actions {
+    width: 100%;
+  }
+
+  .actions button {
+    flex: 1;
+  }
+
+  .confirmActions,
+  .headerActions {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+}

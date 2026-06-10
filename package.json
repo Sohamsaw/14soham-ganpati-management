@@ -1,0 +1,10 @@
+{
+  "name": "ganpati-workshop-manager",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "mkdir -p dist && cp index.html dist/index.html && cp -R src dist/src",
+    "start": "node server.mjs"
+  }
+}
